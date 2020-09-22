@@ -1,5 +1,7 @@
 Welcome to the jcerti1516e wiki!
 
-JCERTI is the Java API for CERTI. JCERTI is compliant with DoD HLA 1.3 and, in this repo, with IEEE 1516-v2010 or 1516E (Evolved). CERTI is an Open Source HLA RTI, see [its official website.](http://savannah.nongnu.org/projects/certi)
+JCERTI is the Java API for CERTI. JCERTI is compliant with DoD HLA 1.3 and, in this repo, with IEEE 1516-v2010 or 1516E (Evolved). CERTI is an Open Source HLA RTI, written in C++, see [its official website.](http://savannah.nongnu.org/projects/certi)
 
-As at the moment (Sept, 22, 2020), the master repo in the [JCERTI official website](http://git.savannah.gnu.org/cgit/certi/jcerti.git) is compliant only with DoD HLA 1.3. The repo here is the same as branch br_jcerti1516e 
+As at the moment (Sept, 22, 2020), the master repo in the [JCERTI official website](http://git.savannah.gnu.org/cgit/certi/jcerti.git) is compliant only with DoD HLA 1.3. The repo here is the same as branch  [br_jcerti1516e](http://git.savannah.gnu.org/cgit/certi/jcerti.git/log/?h=br_jcerti1516e).
+
+
