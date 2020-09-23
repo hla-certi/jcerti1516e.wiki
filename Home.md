@@ -4,4 +4,5 @@ JCERTI is the Java API for CERTI. In this repo, JCERTI is compliant with DoD HLA
 
 As at the moment (Sept, 22, 2020), the master repo in the [JCERTI official website](http://git.savannah.gnu.org/cgit/certi/jcerti.git) is compliant only with DoD HLA 1.3. The repo here is the same as branch  [br_jcerti1516e](http://git.savannah.gnu.org/cgit/certi/jcerti.git/log/?h=br_jcerti1516e).
 
+More information about CERTI and JCERTI can be found [here](https://wiki.eecs.berkeley.edu/icyphy-hla/Main/CERTI).
 [[images/CERTIoneComputer.png]]
