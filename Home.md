@@ -8,4 +8,7 @@ More information about CERTI and JCERTI can be found [here](https://wiki.eecs.be
 
 ![] https://raw.githubusercontent.com/wiki/hla-certi/jcerti1516e/images/CERTIoneComputer.png | width=30)
 
+
+[[https://raw.githubusercontent.com/wiki/hla-certi/jcerti1516e/images/CERTIoneComputer.png = 250x]]
+
 [[images/CERTIoneComputer.png]]
