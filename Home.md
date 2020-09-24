@@ -6,6 +6,6 @@ As at the moment (Sept, 22, 2020), the master repo in the [JCERTI official websi
 
 More information about CERTI and JCERTI can be found [here](https://wiki.eecs.berkeley.edu/icyphy-hla/Main/CERTI).
 
-<img src="https://raw.githubusercontent.com/wiki/hla-certi/jcerti1516e/images/CERTIoneComputer.png" width="100">
+<img src="https://raw.githubusercontent.com/wiki/hla-certi/jcerti1516e/images/CERTIoneComputer.png" width="1000">
 
 [[images/CERTIoneComputer.png]]
