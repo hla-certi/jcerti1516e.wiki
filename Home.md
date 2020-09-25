@@ -6,8 +6,26 @@ As at the moment (Sept, 22, 2020), the master repo in the [JCERTI official websi
 
 More information about CERTI and JCERTI can be found [here](https://wiki.eecs.berkeley.edu/icyphy-hla/Main/CERTI).
 
-[Here](https://github.com/hla-certi/jcerti1516e/wiki/Testing-jcerti-demos) you can see how to test some demo shipped with jcerti.
+For running some small  demos shipped with jcerti, go directly 
+[here](https://github.com/hla-certi/jcerti1516e/wiki/Testing-jcerti-demos).  
+Some error messages are reported [here]().
 
-<img src="https://raw.githubusercontent.com/wiki/hla-certi/jcerti1516e/images/CERTIoneComputer.png" width="500">
+CERTI and jcerti allow for different configurations.
+In this  [figure](#allFederates1computer), the whole federation and the rtig are running in one computer. The dotted line indicates that the rtig can be automatically launched by a Java federate. In this [figure](#aFederatePerComputer),
+the same federation is running over 4 computers: the rtig is launched by the user on host1 and each federate run in a different computer.
+
+
+<a name="allFederates1computer">
+<figure>
+  <img src="https://raw.githubusercontent.com/wiki/hla-certi/jcerti1516e/images/CERTIoneComputer.png" width="400" alt="" />
+  <figcaption> </figcaption>
+</figure>
+
+<a name="aFederatePerComputer">
+<figure>
+  <img src="https://raw.githubusercontent.com/wiki/hla-certi/jcerti1516e/images/CERTIdifferentComputers.png" width="400" alt="" />
+  <figcaption></figcaption>
+</figure>
+
 
 [comment]: <> ( [[images/CERTIoneComputer.png]] )
