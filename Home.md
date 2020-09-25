@@ -24,11 +24,14 @@ The file jcerti.jar is at $HOME/pthla/jcerti/build/jar.
 You can find [here](https://github.com/hla-certi/jcerti1516e/wiki/Testing-jcerti-demos) how to run some jcerti demos.  
 Some error messages are reported [here](https://github.com/hla-certi/jcerti1516e/wiki/Error-Messages).
 
-##Distributed simulation
+## Distributed simulation
 CERTI and jcerti allow for different configurations.
-In this  [figure](#allFederates1computer), the whole federation and the rtig are running in one computer. The dotted line indicates that the rtig can be automatically launched by a Java federate. In this [figure](#aFederatePerComputer),
-the same federation is running over 4 computers: the rtig is launched by the user on host1 and each federate run in a different computer.
+In this  [figure](#allFederates1computer), the whole federation and the rtig are running in one computer. The dotted line indicates that the rtig can be automatically launched by a Java federate. The instructions for running this configuration are 
+[here](https://wiki.eecs.berkeley.edu/icyphy-hla/Main/CERTI#Testing_CERTI_in_one_computer_.28localhost.29).
 
+In this [figure](#aFederatePerComputer),
+the same federation is running over 4 computers: the rtig is launched by the user on host1 and each federate run in a different computer. The instructions for running this configuration are 
+[here](https://wiki.eecs.berkeley.edu/icyphy-hla/Main/CERTI#Testing_CERTI_in_two_computers).
 
 <a name="allFederates1computer">
 <figure>
