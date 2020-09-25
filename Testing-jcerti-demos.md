@@ -1,10 +1,13 @@
 ### Table of contents
 
-1. [One federate using TAR, the rtig is launched by the user ](#oneFederate)
-2. [One federate using TAR, the rtig is launched automatically by the federate ](#oneFederateRTI)
-3. [A Sender and a Receiver Federates using TAR, the createFederation service uses a String](twoFederatesString)
+1. [Testing jcerti in one computer using HLA 1516](#testingJcerti1516)
+* [One federate using TAR, the rtig is launched by the user ](#oneFederate)  
+* [One federate using TAR, the rtig is launched automatically by the federate ](#oneFederateRTI)  
+* [A Sender and a Receiver Federates using TAR, the createFederation service uses a String](#twoFederatesString)  
 
-## <a name="testingJcerti"></a>Testing jcerti in one computer (localhost) using HLA 1516
+2. [Testing jcerti in one computer using HLA 1.3](#testingJcerti13)
+
+## <a name="testingJcerti1516"></a>Testing jcerti in one computer (localhost) using HLA 1516
 
 In src_test/certi1516e there some tests with one or two federates, using NER or TAR time management, etc.
 
@@ -94,7 +97,7 @@ In a terminal, go to jcerti directory and run the federate:
   cd path-to-jcerti/jcerti
   ant -DtimeStep=2   -DupdateTime=1 -Dlookahead=0.5 oneTAR_RTI
 ```
-The output in the terminal is almost the same, but now there is another step "0"; notice that step 9 also kills the launched rtig:
+The output in the terminal (bellow) is almost the same as in [previous case](#oneFederate), but now there is another step "0" where the rtig is lauched by the federate; notice that step 9 also kills the launched rtig:
 ```console 
      (...)
      [java] INFOS:      0. Launches the RTI
@@ -128,7 +131,7 @@ Don't press Enter yet!
 
 Now go back to the second terminal and press Enter. The simulation starts.
 
-Notice in the message in the terminal, that the federate tries to launch a rtig, but the it will use the one launched by the user. If you kill the rtig before launching the first federate, then the federate successfully launches the rtig.
+Notice in the message in the terminal, that the federate tries to launch a rtig, but  it will use the one launched by the user. If you kill the rtig before launching the first federate, then the federate successfully launches the rtig.
 
 
 ```console
@@ -139,5 +142,70 @@ Notice in the message in the terminal, that the federate tries to launch a rtig,
      (...)
      [java] INFOS:      9 Disconect from the rti
      [java] The rtig cannot be killed by this federate since it did not created it.
+```
 
+## <a name="testingJcerti13"></a>Testing jcerti in one computer using HLA 1.3
+
+* Open three terminals. If you did not source myCERTI_env.sh in your $HOME/bash_profile (~/.bashrc on Linux), run in each terminal the command:
+
+```console
+source $HOME/pthla/hla1516e/certi-tools/share/scripts/myCERTI_env.sh
+```
+
+* Go to the first terminal and execute the middleware RTIG:
+```console  
+  rtig 
+```
+The following message appears:
+```console
+CERTI RTIG 4.0.0 - Copyright 2002-2018  ONERA & ISAE-SUPAERO
+(...)
+CERTI RTIG up and running ...
+```
+
+* Go to second terminal and type (don't press ENTER!):
+```console
+  cd $HOME/pthla/jcerti
+  ant UAVReceive-run 
+```
+The following messages appear in the terminal (don't press ENTER!):
+```console
+     (...)
+     [java]         UAV-RECEIVE
+     [java]      1. Get a link to the RTI
+     [java]      2. Create federation - nofail
+     [java]      3. Join federation
+     [java]      4. Initialize Federate Ambassador
+     [java]      5 Press Enter to Launch Federation (Sync Point)
+```
+* Go to third terminal and type
+```console
+  cd path-to-jcerti/jcerti
+  ant UAVSend-run
+```
+The following messages appear in the terminal:
+```console
+     (...)
+     [java]         UAV-SEND
+     [java]      1. Get a link to the RTI
+     [java] AVERTISSEMENT: Throwing exception: FEDERATION_EXECUTION_ALREADY_EXISTS
+     [java] sept. 25, 2020 2:13:47 PM certi.UavSend runFederate
+     [java] AVERTISSEMENT: Can't create federation. It already exists.
+     [java]      2. Create federation - nofail
+     [java]      3. Join federation
+     (...)
+     [java]      5. Set time management configuration (Regulator with lk=0.1 and Constrained)
+     [java]      5 Wait for creator to Launch Federation (Sync Point) 
+```
+Now go back to the second terminal and press Enter. The synchronization point is achieved and the simulation starts.
+
+```console
+     [java]      6 RAV Loop
+     [java]      6.1 TAR with time=1.0
+     [java] Discover: HAF
+     [java]      6.2 RAV with time=0.2
+     [java]      --> Attribute: text 2
+     [java]      --> Attribute: 3.1415927
+     [java]      6.3 TAG with time=1.0
+     (...)
 ```
