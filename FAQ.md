@@ -22,9 +22,10 @@ See [issue #57773: ](https://savannah.nongnu.org/bugs/?57773)
 Possible deadlock in RTIA, possibly related to <NM_Synchronization_Point_Achieved>.  
 A way to find the cause is have a batch of test using JCERTI tests. 
 
-##  3. Running a federation with 1 or more computers: 
+##  3. toURI.toURL or String in service createFederationExecution?  
+_Or Running a federation with 1 or more computers:_ 
 
-Up to commit 740f76b291, a federation run successfully only if all federates were in a same computer. The reason is that the service createFederationExecution uses toURI.toURL. Indeed, Java API asks for toURI.toURL but CERTI uses String. Two new methods were implemented createFederationExecution(String executionName, String fddName) and joindFederationExecution that allows the federation execution over a network.
+Up to commit 43ed97d4cd@br_jcerti1516e, a federation run successfully only if all federates were in a same computer. The reason is that the service createFederationExecution uses toURI.toURL. Indeed, Java API asks for toURI.toURL but CERTI uses String. Two new methods were implemented createFederationExecution(String executionName, String fddName) and joindFederationExecution that allows the federation execution over a network.
 FIXME: talk about modules also
 
 _For developers:_
@@ -51,4 +52,7 @@ A more efficient way (but platform dependent) is launch a process `ps -ax | grep
 
 FIXME: ps -ax | grep rtig need to be replaced by "ps -ax | grep -i rtig". 
 The "grep -w rtig" find the exact pattern, but  it is case sensitive.
+
+
+
 
