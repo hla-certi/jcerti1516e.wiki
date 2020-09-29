@@ -21,7 +21,11 @@ ant
 
 The file jcerti.jar is at $HOME/pthla/jcerti/build/jar. 
 
-You can find [here](https://github.com/hla-certi/jcerti1516e/wiki/Testing-jcerti-demos) how to run some jcerti demos.  
+## Running demos
+You can find [here](https://github.com/hla-certi/jcerti1516e/wiki/Testing-jcerti-demos-with-a-terminal) how to run some jcerti demos in a terminal, and   
+[here](https://github.com/hla-certi/jcerti1516e/wiki/Running-jcerti-demos-with-Eclipse) using Eclipse.
+
+## Error messages
 Some error messages are reported [here](https://github.com/hla-certi/jcerti1516e/wiki/Error-Messages).
 
 ## Distributed simulation
