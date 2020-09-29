@@ -35,20 +35,20 @@ README        | build.xml
   ### <a name="VariableArray"></a>  2.2. Federation with UAVReceive_1516e_VariableArray  and UAVSend_1516e_VariableArray:
 
 * a. Receive is launched before Send: the rtig is launched, but a exception is raised in Send ([Error Message 1](#mesg1), UavSend.java:146 and UavSend.java:327)
-* b. Send is launched : (Error Message 2, UavSend.java:127 and UavSend.java:327)
+* b. Send is launched : ([Error Message 2](#mesg2), UavSend.java:127 and UavSend.java:327)
      
  ### <a name="FixedArray"></a>  2.3. Federation with UAVReceive_1516e_FixedArray and UAVsend_1516e_FixedArray:
 
 * a. Receive is launched before Send: the rtig is launched, but a exception is raised in Send ([Error Message 1](#mesg1), UavSend.java:140 and UavSend.java:320)
-* b. Send is launched : (Error Message 2, UavSend.java:12   and UavSend.java:320)
+* b. Send is launched : ([Error Message 2](#mesg2), UavSend.java:121   and UavSend.java:320)
 
   ### <a name="FixedRecord"></a>    2.4. Federation with UAVReceive_1516e_FixedRecord and UAVSend_1516e_FixedRecord:
 
-* a. Receive is launched before Send: the rtig is launched, but a exception is raised in Send ([Error Message 3](#mesg1))
-* b. Send is launched : ([Error Message 3](#mesg1), UavSend.java:382,  UavSend.java:161 and UavSend.java:314)
+* a. Receive is launched before Send: the rtig is launched, but a exception is raised in Send ([Error Message 3](#mesg3))
+* b. Send is launched : ([Error Message 3](#mesg3), UavSend.java:382,  UavSend.java:161 and UavSend.java:314)
     
  ### <a name="MinEvokeMCUAV"></a>     2.5. Federation with UAVReceive_1516e_MinEvokeMCUAV and UAVSend_1516e_MinEvokeMCUAV
-* Same message if Send ([Error Message 2](#mesg1)) or if Receive ([Error Message 2](#mesg1), with UavReceive.java:141 and UavReceive.java:300) is launched first.
+* Same message whatever the federate is launched first: Send ([Error Message 2](#mesg2)) or  Receive ([Error Message 2](#mesg2), with UavReceive.java:141 and UavReceive.java:300).
       
 <a name="mesg1"></a>
 ```console
@@ -61,6 +61,7 @@ README        | build.xml
       [java]     at certi1516e.StringFddName.UavReceive.main(UavReceive.java:305)
 ```
 
+<a name="mesg2"></a>
 ```console
       Error Message 2:
       [java] Exception in thread "main" hla.rti1516e.exceptions.RTIinternalError: Connection to RTIA failed. libRTI: Network Read Error
@@ -69,6 +70,7 @@ README        | build.xml
       [java]     at certi1516e.EvokeMCmin.UavSend.runFederate(UavSend.java:120)
       [java]     at certi1516e.EvokeMCmin.UavSend.main(UavSend.java:292)
  ```
+<a name="mesg3"></a>
 ```console
       Error Message 3:
       [java] Exception in thread "main" hla.rti1516e.exceptions.NameNotFound: IntegerAttribute
