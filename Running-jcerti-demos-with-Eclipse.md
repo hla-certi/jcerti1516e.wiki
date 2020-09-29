@@ -2,13 +2,14 @@
 
 1. [Introduction](#introduction)   
 1.1. [CERTI environnement variables](#certiEnv)  
-2. [Setting environnement variable in Eclipse](#settingEclipse)  
+1.2. [Eclipse: Using the same CERTI environnement variables for the whole Java project](#eclipseFromTerminal)
+2. [Setting environnement variable in Eclipse (for one demo)](#settingEclipse)  
 2.1. [Creating the jcerti project](#createAproject)  
 2.2. [Setting the CERTI environnement variables](#settingEnv)  
 2.3. [Running a configuration](#running)
 
 
-## <a name="introduction"></a>1.Introduction
+## <a name="introduction"></a>1. Introduction
 
 There are two set of tests in jcerti:
 * junit tests: path-to-jcerti/test,
@@ -16,19 +17,31 @@ There are two set of tests in jcerti:
 
 The tests in path-to-certi/src_test can be run in a [terminal](https://github.com/hla-certi/jcerti1516e/wiki/Testing-jcerti-demos), with the command `ant`, or using Eclipse.
 
-### <a name="certiEnv"></a>1.1 CERTI environnement variables
+### <a name="certiEnv"></a>1.1. CERTI environnement variables
 
 The environnement variable names needed for CERTI are: CERTI_HOME, CERTI_FOM_PATH<sup>[1](#footnoteCertiFomPath)</sup>,
 PATH. For a MacOS, you need also LD_LIBRARY_PATH and DYLD_LIBRARY_PATH. If the federate will run in a computer *C1* different from the one where the rti is running, you need to set CERTI_HOST to *C1* (see [testing CERTI in 2 computers](https://wiki.eecs.berkeley.edu/icyphy-hla/Main/CERTI#Testing_CERTI_1516E_in_two_computers9)).
 
-For knowing the value of each environnement variable, execute this command in a terminal:
+For setting the value of all CERTI environnement variables, execute this command in a terminal:
 ```console
 source path-to-certi_home/share/scripts/myCERTI_env.sh
 ```
 
 Where `path-to-certi_home` is `$HOME/pthla/hla1516e/certi-tools` if you used the script [build-certi1516e.sh](https://github.com/icyphy/ptII/blob/master/org/hlacerti/build-certi1516e.sh).
 
-## <a name="settingEclipse"></a>2. Setting environnement variables in Eclipse
+### <a name="eclipseFromTerminal"></a>1.2. Eclipse: Using the same CERTI environnement variables for the whole Java project
+
+For the best of my knowledgement, there is no way to globally set environment variables in Eclipse (in a Mac at least).
+However, you can have the set of all CERTI environnement variables for the whole Java project by launching Eclipse in a terminal where you previously sourced myCERTI_env.sh:
+
+```console
+cd path-to-certi-source
+source path-to-certi_home/share/scripts/myCERTI_env.sh
+/Applications/Eclipse.app/Contents/MacOS/eclipse &
+```
+For running any demo, select the Java file in the Package Explorer, right-click on the file, choose Run as/ Java Application.
+For example, if you select src_test.certi1516e.OneFederateTAR.OneFederateTARrti.java, the result appears in the Eclipse terminal is depicted in this  [figure](#output).
+## <a name="settingEclipse"></a>2. Setting environnement variables in Eclipse (for one demo)
 
 If your project is already created, skip the [item 2.1.](#createAproject).
 
@@ -95,18 +108,18 @@ Value: /Users/j.cardoso/logiciels/CERTIversions/branchMac/certi-toolsMac/bin:${e
 ```
 After adding all the environement variables, click the Run button.
 
-### <a name="running"></a>2.3. Running a configuration
-First of all, select a Java file in the Package Explorer, e.g., src_test.certi1516e.OneFederateTAR.OneFederateTARrti, and add a configuration.
+### <a name="running"></a>2.3. Running a demo
+First of all, select a Java file in the Package Explorer, e.g., src_test.certi1516e.OneFederateTAR.OneFederateTARrti.java, and add a configuration.
 There are two ways for running a demo:
-1. Menu Run/ Run configurations, choose the configuration and press the Run button, or
+1. Menu Run/ Run configurations, choose the configuration name for the demo you want to run, and press the Run button, or
 2. Select the Java file in the Package Explorer, right-click on the file, choose Run as/ Java Application.
 
 
-[Here](#output) the output for a configuration of OneFederateTARrti. Notice the message "WARNING : Expected to launch a new RTIG...": Indeed, an rtig was launched by the user before run the demo. If you kill the rtig process, only appears the message "Function execute RTIG" (with black letters).
+[Here](#output) the output for a configuration of OneFederateTARrti.java. Notice the message "WARNING : Expected to launch a new RTIG...": Indeed, an rtig was launched by the user before run the demo. If you kill the rtig process, only  the message "Function execute RTIG" (with black letters) appears.
 
 <a name="output">
 <figure>
-<img src="https://raw.githubusercontent.com/wiki/hla-certi/jcerti1516e/images/output.png" width="400" alt="" />
+<img src="https://raw.githubusercontent.com/wiki/hla-certi/jcerti1516e/images/output.png" width=550" alt="" />
 <figcaption> </figcaption>
 </figure>
 
