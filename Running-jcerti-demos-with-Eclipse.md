@@ -1,11 +1,11 @@
 ### Table of contents
 
 1. [Introduction](#introduction)   
-1.1. [CERTI environnement variables](#certiEnv)  
-1.2. [Eclipse: Using the same CERTI environnement variables for the whole Java project](#eclipseFromTerminal)
-2. [Setting environnement variable in Eclipse (for one demo)](#settingEclipse)  
+1.1. [CERTI environment variables](#certiEnv)  
+1.2. [Eclipse: Using the same CERTI environment variables for the whole Java project](#eclipseFromTerminal)
+2. [Setting environment variable in Eclipse (for one demo)](#settingEclipse)  
 2.1. [Creating the jcerti project](#createAproject)  
-2.2. [Setting the CERTI environnement variables](#settingEnv)  
+2.2. [Setting the CERTI environment variables](#settingEnv)  
 2.3. [Running a configuration](#running)
 
 
@@ -17,22 +17,22 @@ There are two set of tests in jcerti:
 
 The tests in path-to-certi/src_test can be run in a [terminal](https://github.com/hla-certi/jcerti1516e/wiki/Testing-jcerti-demos), with the command `ant`, or using Eclipse.
 
-### <a name="certiEnv"></a>1.1. CERTI environnement variables
+### <a name="certiEnv"></a>1.1. CERTI environment variables
 
-The environnement variable names needed for CERTI are: CERTI_HOME, CERTI_FOM_PATH<sup>[1](#footnoteCertiFomPath)</sup>,
+The environment variable names needed for CERTI are: CERTI_HOME, CERTI_FOM_PATH<sup>[1](#footnoteCertiFomPath)</sup>,
 PATH. For a MacOS, you need also LD_LIBRARY_PATH and DYLD_LIBRARY_PATH. If the federate will run in a computer *C1* different from the one where the rti is running, you need to set CERTI_HOST to *C1* (see [testing CERTI in 2 computers](https://wiki.eecs.berkeley.edu/icyphy-hla/Main/CERTI#Testing_CERTI_1516E_in_two_computers9)).
 
-For setting the value of all CERTI environnement variables, execute this command in a terminal:
+For setting the value of all CERTI environment variables, execute this command in a terminal:
 ```console
 source path-to-certi_home/share/scripts/myCERTI_env.sh
 ```
 
 Where `path-to-certi_home` is `$HOME/pthla/hla1516e/certi-tools` if you used the script [build-certi1516e.sh](https://github.com/icyphy/ptII/blob/master/org/hlacerti/build-certi1516e.sh).
 
-### <a name="eclipseFromTerminal"></a>1.2. Eclipse: Using the same CERTI environnement variables for the whole Java project
+### <a name="eclipseFromTerminal"></a>1.2. Eclipse: Using the same CERTI environment variables for the whole Java project
 
 For the best of my knowledgement, there is no way to globally set environment variables in Eclipse (in a Mac at least).
-However, you can have the set of all CERTI environnement variables for the whole Java project by launching Eclipse in a terminal where you previously sourced myCERTI_env.sh:
+However, you can have the set of all CERTI environment variables for the whole Java project by launching Eclipse in a terminal where you previously sourced myCERTI_env.sh:
 
 ```console
 cd path-to-certi-source
@@ -41,7 +41,10 @@ source path-to-certi_home/share/scripts/myCERTI_env.sh
 ```
 For running any demo, select the Java file in the Package Explorer, right-click on the file, choose Run as/ Java Application.
 For example, if you select src_test.certi1516e.OneFederateTAR.OneFederateTARrti.java, the result appears in the Eclipse terminal is depicted in this  [figure](#output).
-## <a name="settingEclipse"></a>2. Setting environnement variables in Eclipse (for one demo)
+
+**Remark:** This solution is very simple, but has a drawback; if you change even one CERTI environment variable (CERTI_FOM_PATH, or worst, CERTI_HOME), then you need to close Eclipse, and repeat the procedure (source myCERTI_env.sh in a terminal, and launch Eclipse from the same terminal). This is not a user-friendly procedure if you are changing the code for example. In this case you may need to set the variables for one demo as presented in the sequel.
+
+## <a name="settingEclipse"></a>2. Setting environment variables in Eclipse (for one demo)
 
 If your project is already created, skip the [item 2.1.](#createAproject).
 
@@ -55,7 +58,7 @@ Open Eclipse. Select the menu `File/New/ Java Project`. The [New Java Project](#
 <figcaption> </figcaption>
 </figure>
 
-### <a name="settingEnv"></a>2.2. Setting the CERTI environnement variables
+### <a name="settingEnv"></a>2.2. Setting the CERTI environment variables
 
 In the Package Explorer, select `src_test.integrationTests.StringFddName.CreateFederation.java` and do a right click. The following
 [window](#runConfiguration) pops-out:
