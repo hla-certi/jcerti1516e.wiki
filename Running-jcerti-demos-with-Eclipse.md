@@ -1,0 +1,116 @@
+### Table of contents
+
+1. [Introduction](#introduction)   
+1.1. [CERTI environnement variables](#certiEnv)  
+2. [Setting environnement variable in Eclipse](#settingEclipse)  
+2.1. [Creating the jcerti project](#createAproject)  
+2.2. [Setting the CERTI environnement variables](#settingEnv)  
+2.3. [Running a configuration](#running)
+
+
+## <a name="introduction"></a>1.Introduction
+
+There are two set of tests in jcerti:
+* junit tests: path-to-jcerti/test,
+* Java application tests: path-to-jcerti/src_test/certi1516e and path-to-jcerti/src_test/integrationTests<sup>[1](#footnoteIntegrationTests)</sup>.
+
+The tests in path-to-certi/src_test can be run in a [terminal](https://github.com/hla-certi/jcerti1516e/wiki/Testing-jcerti-demos), with the command `ant`, or using Eclipse.
+
+### <a name="certiEnv"></a>1.1 CERTI environnement variables
+
+The environnement variable names needed for CERTI are: CERTI_HOME, CERTI_FOM_PATH<sup>[1](#footnoteCertiFomPath)</sup>,
+PATH. For a MacOS, you need also LD_LIBRARY_PATH and DYLD_LIBRARY_PATH. If the federate will run in a computer *C1* different from the one where the rti is running, you need to set CERTI_HOST to *C1* (see [testing CERTI in 2 computers](https://wiki.eecs.berkeley.edu/icyphy-hla/Main/CERTI#Testing_CERTI_1516E_in_two_computers9)).
+
+For knowing the value of each environnement variable, execute this command in a terminal:
+```console
+source path-to-certi_home/share/scripts/myCERTI_env.sh
+```
+
+Where `path-to-certi_home` is `$HOME/pthla/hla1516e/certi-tools` if you used the script [build-certi1516e.sh](https://github.com/icyphy/ptII/blob/master/org/hlacerti/build-certi1516e.sh).
+
+## <a name="settingEclipse"></a>2. Setting environnement variables in Eclipse
+
+If your project is already created, skip the [item 2.1.](#createAproject).
+
+### <a name="createAproject"></a>2.1. Create the jcerti project
+
+Open Eclipse. Select the menu `File/New/ Java Project`. The [New Java Project](#createAproject2) window pops out:  choose a name for the project, here jcerti1516e, unset `Use default location`, and browse the source code of jcerti. Click `Finish`.
+
+<a name="createAproject2">
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/hla-certi/jcerti1516e/images/createAproject2.png" width="400" alt="" />
+<figcaption> </figcaption>
+</figure>
+
+### <a name="settingEnv"></a>2.2. Setting the CERTI environnement variables
+
+In the Package Explorer, select `src_test.integrationTests.StringFddName.CreateFederation.java` and do a right click. The following
+[window](#runConfiguration) pops-out:
+
+<a name="runConfiguration">
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/hla-certi/jcerti1516e/images/runConfiguration.png" width="600" alt="" />
+<figcaption> </figcaption>
+</figure>
+
+
+Select `Run as/ Run configurations`. The following [window](#newConfiguration) pops out; chose `Java Application`, then click on the icon  `New Configuration`.
+
+<a name="newConfiguration">
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/hla-certi/jcerti1516e/images/newConfiguration.png" width="500" alt="" />
+<figcaption> </figcaption>
+</figure>
+
+The following
+[window](#newConfiguration)
+pops-out:
+
+<a name="settingTestName">
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/hla-certi/jcerti1516e/images/settingTestName.png" width="500" alt="" />
+<figcaption> </figcaption>
+</figure>
+
+Click on the tab Environment,  select the New button, and fill the fields Name and Value for each CERTI environement variable as represented in this [figure](#newEnvVariable).
+For example:
+
+```
+Name: CERTI_HOME
+Value: /Users/j.cardoso/logiciels/CERTIversions/branchMac/certi-toolsMac
+```
+Click on OK button, then on Apply Button. 
+
+<a name="newEnvVariable">
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/hla-certi/jcerti1516e/images/newEnvVariable.png" width="500" alt="" />
+<figcaption> </figcaption>
+</figure>
+
+Add all the environement variables listed [here](#certiEnv). For the variables to which you add a folder, you need to add `:${env_var:var-name}`. Below the value for var-name=PATH.
+
+```
+Name: PATH
+Value: /Users/j.cardoso/logiciels/CERTIversions/branchMac/certi-toolsMac/bin:${env_var:PATH}
+```
+After adding all the environement variables, click the Run button.
+
+### <a name="running"></a>2.3. Running a configuration
+First of all, select a Java file in the Package Explorer, e.g., src_test.certi1516e.OneFederateTAR.OneFederateTARrti, and add a configuration.
+There are two ways for running a demo:
+1. Menu Run/ Run configurations, choose the configuration and press the Run button, or
+2. Select the Java file in the Package Explorer, right-click on the file, choose Run as/ Java Application.
+
+
+[Here](#output) the output for a configuration of OneFederateTARrti. Notice the message "WARNING : Expected to launch a new RTIG...": Indeed, an rtig was launched by the user before run the demo. If you kill the rtig process, only appears the message "Function execute RTIG" (with black letters).
+
+<a name="output">
+<figure>
+<img src="https://raw.githubusercontent.com/wiki/hla-certi/jcerti1516e/images/output.png" width="400" alt="" />
+<figcaption> </figcaption>
+</figure>
+
+___
+<a name="footnoteIntegrationTests">1</a>: Some tests in `path-to-jcerti/src_test/integrationTests` are the same as in the junit tests in `path-to-jcerti/test`, but they can be run as a Java Application.
+
+<a name="footnoteCertiFomPath">2</a>: The path printed when executing   `myCERTI.sh` is only the one in `share/federations`. You need to add the folders that contains your FDD or FED files. Check with `echo $CERTI_FOM_PATH` the one you already exported.
