@@ -2,11 +2,12 @@ Welcome to the jcerti1516e wiki!
 
 ## Introduction
 JCERTI is the Java API for CERTI. In this repo, JCERTI is compliant with DoD HLA 1.3 and with IEEE 1516-v2010 or 1516E (Evolved). CERTI is an Open Source HLA RTI, written in C++, see [its official website.](http://savannah.nongnu.org/projects/certi)  
-More information about CERTI can be found [here](https://wiki.eecs.berkeley.edu/icyphy-hla/Main/CERTI) (installation, demos, etc). Notice that **you need to install CERTI _before_** installing jcerti!
 
 As at the moment (Sept, 22, 2020), the master repo in the [JCERTI official website](http://git.savannah.gnu.org/cgit/certi/jcerti.git) is compliant only with DoD HLA 1.3. The repo here is the same as branch  [br_jcerti1516e](http://git.savannah.gnu.org/cgit/certi/jcerti.git/log/?h=br_jcerti1516e).
 
-
+## Installing certi on Linux or Mac
+You need to install CERTI **_before_** installing jcerti!
+[Here](https://wiki.eecs.berkeley.edu/icyphy-hla/Main/CERTI) you can find how install CERTI, run the billard demo, and other information.
 
 ## Installing jcerti on Linux or Mac
 
@@ -21,9 +22,8 @@ ant
 
 The file jcerti.jar is at $HOME/pthla/jcerti/build/jar. 
 
-## Running demos
-You can find [here](https://github.com/hla-certi/jcerti1516e/wiki/Testing-jcerti-demos-with-a-terminal) how to run some jcerti demos in a terminal, and   
-[here](https://github.com/hla-certi/jcerti1516e/wiki/Running-jcerti-demos-with-Eclipse) using Eclipse.
+## Running jcerti demos
+You can find [here](https://github.com/hla-certi/jcerti1516e/wiki/Testing-jcerti-demos-with-a-terminal) how to run some jcerti demos in a terminal, and   [here](https://github.com/hla-certi/jcerti1516e/wiki/Running-jcerti-demos-with-Eclipse) using Eclipse.
 
 ## Error messages
 Some error messages are reported [here](https://github.com/hla-certi/jcerti1516e/wiki/Error-Messages).
