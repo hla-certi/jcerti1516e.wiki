@@ -32,5 +32,34 @@ export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF8
 *Reason*: the federate does not use the executeRTIG() method  
 *Solution*: launch the rtig process before launching the federate
 
+5. **Message**: "RTIinternalError"
+<a name="RTIinternalError"></a>
+```console
+      [java] Exception in thread "main" hla.rti1516e.exceptions.RTIinternalError:
+      [java]     at certi.rti1516e.impl.CertiRtiAmbassador.translateException(CertiRtiAmbassador.java:4171)
+      [java]     at certi.rti1516e.impl.CertiRtiAmbassador.processRequest(CertiRtiAmbassador.java:3948)
+      [java]     at certi.rti1516e.impl.CertiRtiAmbassador.joinFederationExecution(CertiRtiAmbassador.java:792)
+      [java]     at certi1516e.StringFddName.UavReceive.runFederate(UavReceive.java:169)
+      [java]     at certi1516e.StringFddName.UavReceive.main(UavReceive.java:305)
+```
+*When*:   TBD  
+*Reason*:  TBD  
+*Solution*: TBD. 
+
+
+6. **Message**: "NameNotFound"
+<a name="NameNotFound"></a>
+```console      
+      [java] Exception in thread "main" hla.rti1516e.exceptions.NameNotFound: IntegerAttribute
+      [java]     at certi.rti1516e.impl.CertiRtiAmbassador.translateException(CertiRtiAmbassador.java:4144)
+      [java]     at certi.rti1516e.impl.CertiRtiAmbassador.processRequest(CertiRtiAmbassador.java:3948)
+      [java]     at certi.rti1516e.impl.CertiRtiAmbassador.getAttributeHandle(CertiRtiAmbassador.java:3362)
+      [java]     at certi1516e.FixedRecord.UavReceive$MyFederateAmbassador.initialize(UavReceive.java:368)
+      [java]     at certi1516e.FixedRecord.UavReceive.runFederate(UavReceive.java:183)
+      [java]     at certi1516e.FixedRecord.UavReceive.main(UavReceive.java:315)
+ ```
+*When*: TBD  
+*Reason*: TBD  
+*Solution*: TBD
 
 
