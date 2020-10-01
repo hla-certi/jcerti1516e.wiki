@@ -48,7 +48,7 @@ Make sure you have all needed libraries: Select jcerti in the Package Explorer, 
 
 <a name="libraries">
 <figure>
-  <img src="https://raw.githubusercontent.com/wiki/hla-certi/jcerti1516e/images/libraries.png" width="300" alt="" />
+  <img src="https://raw.githubusercontent.com/wiki/hla-certi/jcerti1516e/images/librairies.png" width="400" alt="" />
   <figcaption> </figcaption>
 </figure>
 
