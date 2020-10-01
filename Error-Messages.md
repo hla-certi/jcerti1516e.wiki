@@ -58,8 +58,8 @@ export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF8
       [java]     at certi1516e.FixedRecord.UavReceive.runFederate(UavReceive.java:183)
       [java]     at certi1516e.FixedRecord.UavReceive.main(UavReceive.java:315)
  ```
-*When*: TBD  
-*Reason*: TBD  
-*Solution*: TBD
+*When*: Running a federate  
+*Reason*: The atribute or class name is not described in the FDD or FED file  
+*Solution*: Fix the FDD or FED file.
 
 
