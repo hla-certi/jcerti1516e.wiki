@@ -169,11 +169,11 @@ Remark: The rtig can also be launched by the first federate. In this case, does 
         * b. (UAVReceive_1516e_UrlFddName, UAVSend_1516e_UrlFddName); 
         * c. (UAVReceive_1516e_Flex, UAVSend_1516e_Flex). 
     * tests with 2 federates (open the terminals as explained in [1.c.](#twoFederatesString)), OK only if the rtig is launched by the user; otherwise the following exceptions are raised:
-        * a. (UAVReceive_1516e_VariableArray, UAVSend_1516e_VariableArray);  pb with 2nd federate, see [2.2. VariableArray](https://github.com/hla-certi/jcerti1516e/wiki/FIXME) 
-        * b. (UAVReceive_1516e_FixedArray, UAVSend_1516e_FixedArray);  pb with 2nd federate, see [2.3. FixedArray](https://github.com/hla-certi/jcerti1516e/wiki/FIXME))
+        * a. (UAVReceive_1516e_VariableArray, UAVSend_1516e_VariableArray);  pb with 2nd federate, see "Variable Array and FixedArray" in [issue 3](https://github.com/hla-certi/jcerti1516e/issues/3).
+        * b. (UAVReceive_1516e_FixedArray, UAVSend_1516e_FixedArray);  pb with 2nd federate, see "Variable Array and FixedArray" in [issue 3](https://github.com/hla-certi/jcerti1516e/issues/3).
         * c. (UAVReceive_1516e_FixedRecord, UAVSend_1516e_FixedRecord);  error NAME_NOT_FOUND,
-        see  [2.4. FixedRecord](https://github.com/hla-certi/jcerti1516e/wiki/FIXME))
-        * d. (UAVReceive_1516e_MinEvokeMCUAV, UAVSend_1516e_MinEvokeMCUAV):  error "Connection to RTIA failed", see [2.5. MinEvokeMCUAV](https://github.com/hla-certi/jcerti1516e/wiki/FIXME))
+        see "FixedRecord" in [issue 3](https://github.com/hla-certi/jcerti1516e/issues/3).
+        * d. (UAVReceive_1516e_MinEvokeMCUAV, UAVSend_1516e_MinEvokeMCUAV):  the error [Connection to RTIA failed](https://github.com/hla-certi/jcerti1516e/wiki/Error-Messages) is expected since the rtig must be launched before the first federate.
         
 
 ## <a name="testingJcerti13"></a>2.Testing jcerti in one computer using HLA 1.3
