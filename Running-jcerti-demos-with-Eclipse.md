@@ -44,6 +44,14 @@ For example, if you select src_test.certi1516e.OneFederateTAR.OneFederateTARrti.
 
 **Remark:** This solution is very simple, but has a drawback; if you change even one CERTI environment variable (CERTI_FOM_PATH, or worst, CERTI_HOME), then you need to close Eclipse, and repeat the procedure (source myCERTI_env.sh in a terminal, and launch Eclipse from the same terminal). This is not a user-friendly procedure if you are changing the code for example. In this case you may need to set the variables for one demo as presented in the sequel.
 
+Make sure you have all needed libraries: Select jcerti in the Package Explorer,right-click, choose Build Path/ Configure Build Path. If you do not have the ones in this [figure](#libraries), add them.
+
+<a name="libraries">
+<figure>
+  <img src="https://raw.githubusercontent.com/wiki/hla-certi/jcerti1516e/images/libraries.png" width="400" alt="" />
+  <figcaption> </figcaption>
+</figure>
+
 ## <a name="settingEclipse"></a>2. Setting environment variables in Eclipse (for one demo)
 
 If your project is already created, skip the [item 2.1.](#createAproject).
