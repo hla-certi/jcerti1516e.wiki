@@ -167,12 +167,12 @@ Remark: The rtig can also be launched by the first federate. In this case, does 
     * tests with 2 federates (open the terminals as explained in [1.c.](#twoFederatesString)), OK if the rtig is launched by the user or by the federate:
         * a. (UAVReceive_1516e_StringFddName, UAVSend_1516e_StringFddName); 
         * b. (UAVReceive_1516e_UrlFddName, UAVSend_1516e_UrlFddName); 
-        * c. (UAVReceive_1516e_Flex, UAVSend_1516e_Flex). 
-        * d. (UAVReceive_1516e_FixedRecord, UAVSend_1516e_FixedRecord)
-    * tests with 2 federates (open the terminals as explained in [1.c.](#twoFederatesString)), OK only if the rtig is launched by the user; otherwise the following exceptions are raised:
-        * a. (UAVReceive_1516e_VariableArray, UAVSend_1516e_VariableArray);  pb with 2nd federate, see "Variable Array and FixedArray" in [issue 3](https://github.com/hla-certi/jcerti1516e/issues/3).
-        * b. (UAVReceive_1516e_FixedArray, UAVSend_1516e_FixedArray);  pb with 2nd federate, see "Variable Array and FixedArray" in [issue 3](https://github.com/hla-certi/jcerti1516e/issues/3).
-        * c.  (UAVReceive_1516e_MinEvokeMCUAV, UAVSend_1516e_MinEvokeMCUAV):  the error [Connection to RTIA failed](https://github.com/hla-certi/jcerti1516e/wiki/Error-Messages) is expected since the rtig must be launched before the first federate.
+        * c. (UAVReceive_1516e_Flex, UAVSend_1516e_Flex); 
+        * d. (UAVReceive_1516e_FixedRecord, UAVSend_1516e_FixedRecord);
+        * e. (UAVReceive_1516e_VariableArray, UAVSend_1516e_VariableArray);
+        * f. (UAVReceive_1516e_FixedArray, UAVSend_1516e_FixedArray)
+
+ Remark: (UAVReceive_1516e_MinEvokeMCUAV, UAVSend_1516e_MinEvokeMCUAV): OK only if the rtig is launched before any federate, otherwise the error [Connection to RTIA failed](https://github.com/hla-certi/jcerti1516e/wiki/Error-Messages) is raised. Indeed, there is no call of executeRTIG method.
         
 
 ## <a name="testingJcerti13"></a>2.Testing jcerti in one computer using HLA 1.3
