@@ -19,7 +19,7 @@ export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF8
 *When*: launching the rtig  
 *Solution*:  check the number of the rtig proces `ps -ax | grep rtig` and kill it.
 
-4. **Message**: "Connection to RTIA failed"
+4. **Message**: "RTIinternalError: Connection to RTIA failed"
 <a name="connectionToRtia"></a>
 ```console
       [java] Exception in thread "main" hla.rti1516e.exceptions.RTIinternalError: Connection to RTIA failed. libRTI: Network Read Error
@@ -28,9 +28,13 @@ export JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF8
       [java]     at certi1516e.EvokeMCmin.UavSend.runFederate(UavSend.java:120)
       [java]     at certi1516e.EvokeMCmin.UavSend.main(UavSend.java:292)
  ```
-*When*: launching a first federate  
-*Reason*: the federate does not use the executeRTIG() method  
-*Solution*: launch the rtig process before launching the federate
+This exception can be raised in different situations  
+*When*: launching a first federate   
+*Reasons*: 1. the rtig was not launched, or 2. the rtig was launched but the CERTI variables were not correctly set.    
+*Solution*: If needed, kill the rtig, source certi/share/scripts/myCERTI_env.sh and launch the rtig process (before launching the federate). 
+
+Remark: jcerti provides the executeRTIG() method that allow the federate to launch the rtig. See demo
+[FixedArray](https://github.com/hla-certi/jcerti1516e/blob/br_jcerti1516e/src_test/certi1516e/FixedArray/UavReceive.java).  
 
 5. **Message**: "RTIinternalError"
 <a name="RTIinternalError"></a>
