@@ -51,3 +51,9 @@ the same federation is running over 4 computers: the rtig is launched by the use
 
 
 [comment]: <> ( [[images/CERTIoneComputer.png]] )
+
+## Ptolemy federates
+
+The Ptolemy-HLA co-simulation framework (called hlacerti in Ptolemy tree) leverages two open source tools: Ptolemy II and HLA/CERTI. It allows to distribute the execution of a Ptolemy model by using the HLA standard (implemented by jcerti), and is a easy way to produce a HLA federate in a Federation. For more information about the HLA-PTII co-simulation framework
+see [here](https://wiki.eecs.berkeley.edu/icyphy-hla/Main/HomePage). Ptolemy-HLA demos are in $PTII/org/hlacerti in the development tree. 
+
